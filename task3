@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript</title>
+  <link rel="stylesheet" href="task3.css">
+</head>
+<body>
+  <header>
+    <h1>Advanced Styling & JavaScript</h1>
+  </header>
+
+  <!-- Responsive Section -->
+  <section class="responsive">
+    <h2>Responsive Design Example</h2>
+    <p>This section adjusts its style depending on screen size.</p>
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="quiz">
+    <h2>Quick Quiz 1</h2>
+    <p id="question">What is the capital of France?</p>
+    <button onclick="checkAnswer('Paris')">Paris</button>
+    <button onclick="checkAnswer('London')">London</button>
+    <button onclick="checkAnswer('Berlin')">Berlin</button>
+    <p id="result"></p>
+  </section>
+
+  <!-- Carousel Section -->
+  <section class="carousel">
+    <h2>Image Carousel</h2>
+    <div class="carousel-container">
+      <img id="carousel-img" src="C:\Users\LENOVO-PC\OneDrive\Desktop\html tutorial\picsum-photo-908.webp"alt="carousel">
+    </div>
+    <button onclick="prevImage()">Prev</button>
+    <button onclick="nextImage()">Next</button>
+  </section>
+
+  <!-- API Section -->
+  <section class="api">
+    <h2>Random Joke from API</h2>
+    <button onclick="fetchJoke()">Get Joke</button>
+    <p id="joke"></p>
+  </section>
+
+  <script src="task3.js"></script>
+</body>
+</html>
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  background: #f4f4f4;
+}
+
+header {
+  background: teal;
+  color: white;
+  padding: 15px;
+}
+
+section {
+  margin: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Carousel */
+.carousel-container img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    background: #e0f7fa;
+  }
+  header {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    background: #fff3e0;
+  }
+  section {
+    font-size: 14px;
+  }
+}
+
+
+
+// Quiz Function
+function checkAnswer(answer) {
+  let result = document.getElementById("result");
+  if (answer === "Paris") {
+    result.innerText = "✅ Correct! Paris is the capital of France.";
+    result.style.color = "green";
+  } else {
+    result.innerText = "❌ Wrong! Try again.";
+    result.style.color = "red";
+  }
+}
+
+// Carousel Functionality
+let images = [
+  "https://picsum.photos/id/1015/500/300",
+  "https://picsum.photos/id/1025/500/300",
+  "https://picsum.photos/id/1035/500/300"
+];
+let index = 0;
+
+function nextImage() {
+  index = (index + 1) % images.length;
+  document.getElementById("carousel-img").src = images[index];
+}
+
+function prevImage() {
+  index = (index - 1 + images.length) % images.length;
+  document.getElementById("carousel-img").src = images[index];
+}
+
+// Fetch API Example
+async function fetchJoke() {
+  const res = await fetch("https://official-joke-api.appspot.com/random_joke");
+  const data = await res.json();
+  document.getElementById("joke").innerText = data.setup + " - " + data.punchline;
+}
+
